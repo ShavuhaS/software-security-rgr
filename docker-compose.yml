@@ -1,0 +1,38 @@
+name: django-nv
+
+services:
+  app:
+    build: .
+    image: django-nv:local
+    networks: [lab]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    pids_limit: 200
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/taskManager/login/')"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  # TCP-проксі
+  gateway:
+    image: alpine/socat
+    command: TCP-LISTEN:8000,fork,reuseaddr TCP:app:8000
+    ports:
+      - "127.0.0.1:8021:8000"
+    networks: [lab, edge]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      app:
+        condition: service_healthy
+
+networks:
+  # Без маршруту назовні та без адреси хоста на мосту.
+  lab:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  edge:

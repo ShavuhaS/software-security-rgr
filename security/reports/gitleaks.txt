@@ -1,0 +1,15 @@
+Finding:     ...r--;break;case e.ui.keyCode.END:REDACTED;break;case e.ui.keyC...
+Secret:      REDACTED
+RuleID:      generic-api-key
+Entropy:     3.882045
+File:        taskManager/static/taskManager/js/jquery-ui-1.9.2.custom.min.js
+Line:        6
+Commit:      b86410074328836e8e8d180b400263939a056815
+Author:      cktricky
+Email:       cktricky@gmail.com
+Date:        2014-12-18T03:02:43Z
+Fingerprint: b86410074328836e8e8d180b400263939a056815:taskManager/static/taskManager/js/jquery-ui-1.9.2.custom.min.js:generic-api-key:6
+
+11:28PM INF 219 commits scanned.
+11:28PM INF scan completed in 343ms
+11:28PM WRN leaks found: 1

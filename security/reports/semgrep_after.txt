@@ -1,0 +1,142 @@
+                    
+                    
+┌──────────────────┐
+│ 18 Code Findings │
+└──────────────────┘
+                                                          
+    taskManager/templates/taskManager/change_password.html
+    ❯❱ python.django.security.django-no-csrf-token.django-no-csrf-token
+          ❰❰ Blocking ❱❱
+          Manually-created forms in django templates should specify a csrf_token to prevent CSRF attacks.
+          Details: https://sg.run/N0Bp                                                                   
+                                                                                                         
+           15┆ <form method="post" role="form">
+           16┆     <div class="form-group col-lg-7 col-sm-7">
+           17┆         <label >Old Password</label>
+           18┆         <input type="password" name="old_password" class="form-control">
+           19┆         <label >New Password</label>
+           20┆         <input type="password" name="new_password" class="form-control">
+           21┆         <label >New Password (Confirm)</label>
+           22┆         <input type="password" name="confirm_password" class="form-control">
+           23┆         <hr>
+           24┆         <button type="submit" class="btn btn-info">Save</button>
+             [hid 3 additional lines, adjust with --max-lines-per-finding] 
+                                                          
+    taskManager/templates/taskManager/forgot_password.html
+    ❯❱ python.django.security.django-no-csrf-token.django-no-csrf-token
+          ❰❰ Blocking ❱❱
+          Manually-created forms in django templates should specify a csrf_token to prevent CSRF attacks.
+          Details: https://sg.run/N0Bp                                                                   
+                                                                                                         
+           19┆ <form method="post" role="form">
+           20┆     <div class="form-group col-lg-7 col-sm-7">
+           21┆         <label>Email</label>
+           22┆         <input type="email" name="email" class="form-control">
+           23┆         <hr>
+           24┆         <button type="submit" class="btn btn-info">Save</button>
+           25┆     </div>
+           26┆
+           27┆ </form>
+                                                        
+    taskManager/templates/taskManager/manage_groups.html
+    ❯❱ python.django.security.django-no-csrf-token.django-no-csrf-token
+          ❰❰ Blocking ❱❱
+          Manually-created forms in django templates should specify a csrf_token to prevent CSRF attacks.
+          Details: https://sg.run/N0Bp                                                                   
+                                                                                                         
+           11┆ <form method="post" role="form">
+           12┆     {% csrf_token %}
+           13┆     <div class="form-group">
+           14┆         <label>User</label>
+           15┆           <select name="userid" id="userid">
+           16┆           {% for user in users %}
+           17┆               <option value="{{user.id}}">{{user.get_full_name}} ({{user}})</option>
+           18┆           {% endfor %}
+           19┆           </select>
+           20┆     </div>
+             [hid 10 additional lines, adjust with --max-lines-per-finding] 
+                                                         
+    taskManager/templates/taskManager/reset_password.html
+    ❯❱ python.django.security.django-no-csrf-token.django-no-csrf-token
+          ❰❰ Blocking ❱❱
+          Manually-created forms in django templates should specify a csrf_token to prevent CSRF attacks.
+          Details: https://sg.run/N0Bp                                                                   
+                                                                                                         
+           15┆ <form method="post" role="form">
+           16┆     <div class="form-group col-lg-7 col-sm-7">
+           17┆         <label >Reset Token</label>
+           18┆         <input type="text" name="reset_token" class="form-control">
+           19┆         <label >New Password</label>
+           20┆         <input type="password" name="new_password" class="form-control">
+           21┆         <label >New Password (Confirm)</label>
+           22┆         <input type="password" name="confirm_password" class="form-control">
+           23┆         <hr>
+           24┆         <button type="submit" class="btn btn-info">Save</button>
+             [hid 3 additional lines, adjust with --max-lines-per-finding] 
+                                                    
+    taskManager/templates/taskManager/task_edit.html
+    ❯❱ python.django.security.django-no-csrf-token.django-no-csrf-token
+          ❰❰ Blocking ❱❱
+          Manually-created forms in django templates should specify a csrf_token to prevent CSRF attacks.
+          Details: https://sg.run/N0Bp                                                                   
+                                                                                                         
+           18┆ <form method="post" role="form">
+           19┆     {% csrf_token %}
+           20┆     <div class="form-group">
+           21┆         <label>Enter Task Title</label>
+           22┆         <input name="task_title" class="form-control" value ="{{task.title}}">
+           23┆         <label>Enter Task Information</label>
+           24┆         <textarea name="text" class="form-control">{{task.text}}</textarea>
+           25┆         <label>Task Completion</label>
+           26┆         <input type="radio" name="task_completed" value="1" {% if task.completed
+               %}checked{% endif %}> Yes&nbsp;                                                 
+           27┆         <input type="radio" name="task_completed" value="0" {% if not task.completed
+               %}checked{% endif %}> No                                                            
+             [hid 3 additional lines, adjust with --max-lines-per-finding] 
+                        
+    taskManager/views.py
+    ❯❱ python.django.security.django-using-request-post-after-is-valid.django-using-request-post-after-is-valid
+          ❰❰ Blocking ❱❱
+          Use form.cleaned_data[] instead of request.POST[] after form.is_valid() has been executed to only
+          access sanitized data                                                                            
+          Details: https://sg.run/kJn7                                                                     
+                                                                                                           
+          178┆ name = request.POST.get('name', False)
+   
+    ❯❱ python.django.security.injection.open-redirect.open-redirect
+          ❰❰ Blocking ❱❱
+          Data from request ($DATA) is passed to redirect(). This is an open redirect and could be exploited.
+          Ensure you are redirecting to safe URLs by using django.utils.http.is_safe_url(). See              
+          https://cwe.mitre.org/data/definitions/601.html for more information.                              
+          Details: https://sg.run/Ave2                                                                       
+                                                                                                             
+          378┆ return redirect(request.GET.get('redirect', '/taskManager/'))
+            ⋮┆----------------------------------------
+          378┆ return redirect(request.GET.get('redirect', '/taskManager/'))
+   
+    ❯❱ python.django.security.django-using-request-post-after-is-valid.django-using-request-post-after-is-valid
+          ❰❰ Blocking ❱❱
+          Use form.cleaned_data[] instead of request.POST[] after form.is_valid() has been executed to only
+          access sanitized data                                                                            
+          Details: https://sg.run/kJn7                                                                     
+                                                                                                           
+          709┆ if request.POST.get('username') != user.username:
+            ⋮┆----------------------------------------
+          710┆ user.username = request.POST.get('username')
+            ⋮┆----------------------------------------
+          711┆ if request.POST.get('first_name') != user.first_name:
+            ⋮┆----------------------------------------
+          712┆ user.first_name = request.POST.get('first_name')
+            ⋮┆----------------------------------------
+          713┆ if request.POST.get('last_name') != user.last_name:
+            ⋮┆----------------------------------------
+          714┆ user.last_name = request.POST.get('last_name')
+            ⋮┆----------------------------------------
+          715┆ if request.POST.get('email') != user.email:
+            ⋮┆----------------------------------------
+          716┆ user.email = request.POST.get('email')
+            ⋮┆----------------------------------------
+          717┆ if request.POST.get('password'):
+            ⋮┆----------------------------------------
+          718┆ user.set_password(request.POST.get('password'))
+
